@@ -10,6 +10,13 @@ description: Branching, Conventional Commits, and PR format for snapdb. Use befo
 - Prefixes: `feat/`, `fix/`, `ci/`, `test/`, `docs/`, `refactor/`.
 - PRs always target prod: `gh pr create --base prod`. `main` only receives release-please PRs.
 
+## Issue flow
+1. Pick the next Todo sub-issue (lowest milestone first): `gh issue list -l task -s open`.
+2. Mark it In Progress on the snapdb Roadmap board (project 5) and assign yourself: `gh issue edit N --add-assignee @me`.
+3. Branch off `prod` named after the issue: `feat/<slug>`.
+4. Open PR to `prod` with `Closes #N` in the Changes section.
+5. On merge the issue closes, the card moves to Done, and the parent epic's progress updates. Close the epic when all its sub-issues are done.
+
 ## Pre-commit gate
 ```bash
 gofmt -l . # must print nothing
@@ -27,6 +34,7 @@ go test -race ./...
 <1-2 sentences on why this change is needed>
 
 ## Changes
+- Closes #N
 - <Concise bullet points of code changes>
 
 ## Verification

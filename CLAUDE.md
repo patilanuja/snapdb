@@ -42,5 +42,10 @@ with BuildKit layer caching and a Bubble Tea + Lip Gloss TUI. Design: `docs/HLD.
   - <Exact test/lint commands run and results>
   ```
 
+## Task Tracking
+- Board: https://github.com/users/patilanuja/projects/5 (snapdb Roadmap). Milestones M1–M7; each epic (`epic` label) has sub-issues (`task` label).
+- Work one sub-issue per branch/PR, in milestone order. Move it to In Progress when starting.
+- PR body must reference the issue (`Closes #N`) so merge closes it and moves the card to Done.
+
 ## Workflow
 Skills: `.claude/skills/*`. Agents: `go-engineer` (implement) → `code-reviewer` (review) → `git-pr-publisher` (ship).
