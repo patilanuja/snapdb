@@ -11,7 +11,9 @@ with BuildKit layer caching and a Bubble Tea + Lip Gloss TUI. Design: `docs/HLD.
 - Standard layout: `cmd/snapdb`, `internal/{tui,engine,builder,kube}`, `templates/`.
 
 ## Testing Gate
-- Every package has table-driven unit tests (`*_test.go`).
+- Write table-driven unit tests (`*_test.go`) for real logic and behavior only. Examples: flag parsing, version output, template rendering, error wrapping, state transitions.
+- Never write empty or placeholder tests (e.g. `TestPlaceholder`) just to have a test file. A package with no logic yet has no test file.
+- Test external boundaries (`docker`, `kind`, `kubectl`) with interface-based fakes such as `runnertest.Fake`. CI never needs Docker or a live cluster.
 - Before ANY commit, these must pass:
   ```bash
   go vet ./...
