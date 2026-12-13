@@ -1,12 +1,17 @@
-.PHONY: check build test vet fmt
+GOLANGCI_LINT ?= golangci-lint
 
-check: fmt vet test build
+.PHONY: check build test vet fmt lint
+
+check: fmt vet lint test build
 
 fmt:
 	@test -z "$$(gofmt -l .)" || (gofmt -l . && exit 1)
 
 vet:
 	go vet ./...
+
+lint:
+	$(GOLANGCI_LINT) run ./...
 
 test:
 	go test -race ./...
