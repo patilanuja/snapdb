@@ -41,5 +41,8 @@ for _, tt := range tests {
     t.Run(tt.name, func(t *testing.T) { /* ... */ })
 }
 ```
-- Assert exact argv passed to the mock runner.
+- Test real logic and behavior only. Never add empty or placeholder tests (e.g. `TestPlaceholder`) to scaffold packages.
+- Good targets: flag parsing, version output, template rendering, error wrapping with `errors.Is`, state transitions.
+- Test docker, kind, and kubectl boundaries through `CommandRunner` with `runnertest.Fake`. Never require Docker or a live cluster in unit tests.
+- Assert exact argv passed to the fake runner.
 - Gate: `go vet ./... && go test -race ./...`.
