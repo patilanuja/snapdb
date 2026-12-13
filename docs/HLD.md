@@ -3,7 +3,7 @@
 ## Goal
 One command spins up an isolated, ephemeral preview of a local app plus a temporary database
 (`postgres:16`, `redis:7`, or `mysql:8`) inside a KinD cluster. Images build with Docker BuildKit
-using a local layer cache. A Bubble Tea + Lip Gloss TUI shows live status:
+using the Docker daemon's native layer cache. A Bubble Tea + Lip Gloss TUI shows live status:
 
 | Key   | Action                                            |
 |-------|---------------------------------------------------|
@@ -15,7 +15,7 @@ using a local layer cache. A Bubble Tea + Lip Gloss TUI shows live status:
 ## Flow
 ```
 snapdb --db postgres --dir . --port 8080
-  └─ builder.Build   (docker buildx build --cache-from/--cache-to type=local)
+  └─ builder.Build   (docker buildx build --load, native daemon layer cache)
   └─ kube.LoadImage  (kind load docker-image)
   └─ kube.Apply      (render templates/preview.yaml.tmpl → kubectl apply -f -)
   └─ kube.WaitReady  (kubectl rollout status)
@@ -28,7 +28,7 @@ snapdb --db postgres --dir . --port 8080
 | `cmd/snapdb/main.go` | Entrypoint: flag parsing, wiring dependencies, `signal.NotifyContext` for `SIGINT`/`SIGTERM`, guaranteed teardown. |
 | `internal/tui` | Pure Bubble Tea state machine (`Model`, `Update`, `View`) + Lip Gloss styles. Never shells out; talks to the engine only through `tea.Cmd` / `tea.Msg`. |
 | `internal/engine` | Lifecycle orchestrator: `Up(ctx)`, `ResetDB(ctx)`, `Teardown(ctx)`. Depends on `Builder` and `Kube` interfaces. |
-| `internal/builder` | Docker BuildKit wrapper: `docker buildx build --cache-from type=local,src=… --cache-to type=local,dest=…,mode=max --load`. |
+| `internal/builder` | Docker BuildKit wrapper. `Build` runs `docker buildx build --tag=<tag> --load [--file=<dockerfile>] <context>` and relies on the daemon's native layer cache. |
 | `internal/kube` | Renders embedded `text/template` manifests (`Namespace`, `Deployment`, `Service`), runs `kind load docker-image` and `kubectl` via a `CommandRunner`. |
 | `templates/preview.yaml.tmpl` | Embedded (`//go:embed`) Kubernetes manifest template for app + DB. |
 
