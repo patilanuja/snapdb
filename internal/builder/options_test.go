@@ -6,16 +6,16 @@ import (
 )
 
 func TestOptionsValidate(t *testing.T) {
-	valid := Options{ContextDir: ".", Tag: "snapdb-app:dev", CacheDir: ".snapdb-cache"}
+	valid := Options{ContextDir: ".", Tag: "snapdb-app:dev"}
 	tests := []struct {
 		name    string
 		mutate  func(*Options)
 		wantErr error
 	}{
 		{name: "valid", mutate: func(*Options) {}},
+		{name: "dockerfile is optional", mutate: func(o *Options) { o.Dockerfile = "Dockerfile.dev" }},
 		{name: "missing context", mutate: func(o *Options) { o.ContextDir = "" }, wantErr: ErrInvalidOptions},
 		{name: "missing tag", mutate: func(o *Options) { o.Tag = "" }, wantErr: ErrInvalidOptions},
-		{name: "missing cache", mutate: func(o *Options) { o.CacheDir = "" }, wantErr: ErrInvalidOptions},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
